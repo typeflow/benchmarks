@@ -21,8 +21,8 @@
  * site from results/) to publish the new date on the deployed page.
  */
 import { BENCH_SCENARIOS, type BenchScenario } from './bench-scenarios';
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { compile, createMapping } from 'typeflowjs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { json as jqJson } from 'jq-wasm';
 import { version as jqWasmVersion } from 'jq-wasm/package.json';

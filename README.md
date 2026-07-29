@@ -31,12 +31,12 @@ every push to `main`.
 
 ## Layout
 
-| Path                   | Role                                                          |
-| ---------------------- | -------------------------------------------------------------- |
-| `bench-scenarios.ts`   | Scenario definitions — duplicated from `typeflow/docs`, which needs its own copy for the live in-browser demo |
-| `run.ts`               | The benchmark runner, writes `results/<date>/`                |
-| `results/<date>/`      | Committed reports — the source of truth for the site           |
-| `scripts/generate.ts`  | Regenerates the root `index.md` listing every run (gitignored) |
-| `.vitepress/`          | The site itself                                                |
+| Path                  | Role                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `bench-scenarios.ts`  | Scenario definitions — duplicated from `typeflow/docs`, which needs its own copy for the live in-browser demo |
+| `run.ts`              | The benchmark runner, writes `results/<date>/`                                                                |
+| `results/<date>/`     | Committed reports — the source of truth for the site                                                          |
+| `scripts/generate.ts` | Regenerates the root `index.md` listing every run (gitignored)                                                |
+| `.vitepress/`         | The site itself                                                                                               |
 
 Depends on `typeflowjs` as a real npm package for `compile`/`createMapping`.

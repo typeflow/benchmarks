@@ -8,12 +8,12 @@ _Measured on: Bun 1.3.13, win32 x64. Scenarios from `scripts/bench/scenarios.ts`
 
 ## Implementations compared
 
-| Engine | Version | Detail |
-|---|---|---|
-| **Typeflow** | v0.0.1 | `createMapping` over the compiled artifact — closure-compiling runtime (`src/runtime/compile.ts`), no `eval`/`new Function` |
-| **jq** | v1.8.2 (WASM) | REAL jq (the C codebase, compiled to WebAssembly by `jq-wasm`), run in-process — a spawned jq binary would only measure process startup. Includes the JSON round-trip to the WASM module, inherent to this execution mode |
-| **JSONata** | v2.2.1 | `jsonata(expr).evaluate(input)` — asynchronous API, the promise overhead is included (inherent to its API) |
-| **Native JS** | — | the hand-written function: the ceiling, zero interpretation |
+| Engine        | Version       | Detail                                                                                                                                                                                                                    |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Typeflow**  | v0.0.1        | `createMapping` over the compiled artifact — closure-compiling runtime (`src/runtime/compile.ts`), no `eval`/`new Function`                                                                                               |
+| **jq**        | v1.8.2 (WASM) | REAL jq (the C codebase, compiled to WebAssembly by `jq-wasm`), run in-process — a spawned jq binary would only measure process startup. Includes the JSON round-trip to the WASM module, inherent to this execution mode |
+| **JSONata**   | v2.2.1        | `jsonata(expr).evaluate(input)` — asynchronous API, the promise overhead is included (inherent to its API)                                                                                                                |
+| **Native JS** | —             | the hand-written function: the ceiling, zero interpretation                                                                                                                                                               |
 
 ## Typeflow vs JSONata
 
@@ -25,11 +25,11 @@ On this machine, Typeflow runs these scenarios **×42.2 to ×70.2** faster than 
 
 Paths, optional access with a default, comparison, string concatenation, a filter and an aggregate — the everyday mapping.
 
-| n | Typeflow | jq | JSONata | Native JS | Typeflow vs JSONata | vs native |
-|---|---|---|---|---|---|---|
-| 10 | 849.6 k ops/s | 455 ops/s | 20.1 k ops/s | 6.82 M ops/s | **×42.2** | ×8.0 |
-| 1,000 | 37.2 k ops/s | 268 ops/s | 638 ops/s | 50.5 k ops/s | **×58.3** | ×1.4 |
-| 10,000 | 1.8 k ops/s | 17 ops/s | 25 ops/s | 3.8 k ops/s | **×70.2** | ×2.1 |
+| n      | Typeflow      | jq        | JSONata      | Native JS    | Typeflow vs JSONata | vs native |
+| ------ | ------------- | --------- | ------------ | ------------ | ------------------- | --------- |
+| 10     | 849.6 k ops/s | 455 ops/s | 20.1 k ops/s | 6.82 M ops/s | **×42.2**           | ×8.0      |
+| 1,000  | 37.2 k ops/s  | 268 ops/s | 638 ops/s    | 50.5 k ops/s | **×58.3**           | ×1.4      |
+| 10,000 | 1.8 k ops/s   | 17 ops/s  | 25 ops/s     | 3.8 k ops/s  | **×70.2**           | ×2.1      |
 
 _Bars are normalized per size group (the group's max = full width): sizes differ by orders of magnitude, a shared axis would flatten everything. Exact values are on each bar._
 
@@ -39,11 +39,11 @@ _Bars are normalized per size group (the group's max = full width): sizes differ
 
 A product catalog: count and sum over a filtered array, then a projection with a function call — the array-heavy path.
 
-| n | Typeflow | jq | JSONata | Native JS | Typeflow vs JSONata | vs native |
-|---|---|---|---|---|---|---|
-| 10 | 280.5 k ops/s | 350 ops/s | 5.5 k ops/s | 1.42 M ops/s | **×51.0** | ×5.1 |
-| 1,000 | 3.5 k ops/s | 44 ops/s | 60 ops/s | 17.8 k ops/s | **×57.6** | ×5.1 |
-| 10,000 | 353 ops/s | 4 ops/s | 6 ops/s | 992 ops/s | **×58.2** | ×2.8 |
+| n      | Typeflow      | jq        | JSONata     | Native JS    | Typeflow vs JSONata | vs native |
+| ------ | ------------- | --------- | ----------- | ------------ | ------------------- | --------- |
+| 10     | 280.5 k ops/s | 350 ops/s | 5.5 k ops/s | 1.42 M ops/s | **×51.0**           | ×5.1      |
+| 1,000  | 3.5 k ops/s   | 44 ops/s  | 60 ops/s    | 17.8 k ops/s | **×57.6**           | ×5.1      |
+| 10,000 | 353 ops/s     | 4 ops/s   | 6 ops/s     | 992 ops/s    | **×58.2**           | ×2.8      |
 
 _Bars are normalized per size group (the group's max = full width): sizes differ by orders of magnitude, a shared axis would flatten everything. Exact values are on each bar._
 

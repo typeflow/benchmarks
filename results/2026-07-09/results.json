@@ -9,16 +9,8 @@
       "jsonata": "v2.2.1",
       "native": "main"
     },
-    "scenarios": [
-      "reshape",
-      "catalog"
-    ],
-    "engines": [
-      "typeflow",
-      "jq",
-      "jsonata",
-      "native"
-    ]
+    "scenarios": ["reshape", "catalog"],
+    "engines": ["typeflow", "jq", "jsonata", "native"]
   },
   "measures": [
     {

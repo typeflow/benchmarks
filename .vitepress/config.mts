@@ -6,7 +6,10 @@ export default defineConfig({
   base: '/benchmarks/',
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/benchmarks/logo.svg' }],
+    [
+      'link',
+      { rel: 'icon', type: 'image/svg+xml', href: '/benchmarks/logo.svg' },
+    ],
   ],
   themeConfig: {
     logo: '/logo.svg',
