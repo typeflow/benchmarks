@@ -11,10 +11,12 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
     nav: [
-      // Bare path, not a full URL: docs and this site share the same origin
-      // (typeflow.github.io) at different subpaths, so VitePress treats this
-      // as internal and skips its automatic target="_blank" for external links.
-      { text: 'Docs', link: '/docs/' },
+      // Full URL: VitePress applies withBase() to any link that isn't
+      // externally-qualified, which would turn a bare '/docs/' into
+      // '/benchmarks/docs/'. Being a full URL also makes VitePress treat it
+      // as external (target="_blank") — theme/index.ts strips that back off
+      // for same-origin (typeflow.github.io) links once the page mounts.
+      { text: 'Docs', link: 'https://typeflow.github.io/docs/' },
       { text: 'GitHub', link: 'https://github.com/typeflow/benchmarks' },
     ],
     socialLinks: [
