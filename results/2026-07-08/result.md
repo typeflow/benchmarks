@@ -4,7 +4,7 @@ title: Benchmark — 2026-07-08
 
 # Benchmark — 2026-07-08
 
-_Measured on: Bun 1.3.13, win32 x64. Scenarios from `scripts/bench/scenarios.ts` — the same ones the docs' [/benchmark page](/benchmark) uses. All four implementations are checked to produce identical output (JSON) before any number is measured. Each engine is compiled/parsed once; the numbers compare per-call execution._
+_Measured on: Bun 1.3.13, win32 x64. Scenarios from `scripts/bench/scenarios.ts` — the same ones [the docs' interactive /benchmark page](https://typeflow.github.io/docs/benchmark) uses. All four implementations are checked to produce identical output (JSON) before any number is measured. Each engine is compiled/parsed once; the numbers compare per-call execution._
 
 ## Implementations compared
 
@@ -59,5 +59,5 @@ _Bars are normalized per size group (the group's max = full width): sizes differ
 
 ```sh
 bun run bench          # writes benchmarks/<date>/
-bun run bench:publish  # publishes the reports into the docs (docs/benchmarks/)
+bun run docs:build       # regenerates the history site from results/
 ```

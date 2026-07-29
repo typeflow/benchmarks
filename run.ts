@@ -17,22 +17,21 @@
  * Writes results/<YYYY-MM-DD>/: results.json, one SVG chart per scenario,
  * a typeflow-vs-jsonata summary chart, and result.md embedding them.
  *
- * Run with: bun run bench — then bun run bench:publish (manual — no longer
- * wired into docs:build/docs:dev) to publish into docs/.
+ * Run with: bun run bench — then bun run docs:build (regenerates the history
+ * site from results/) to publish the new date on the deployed page.
  */
-import {
-  BENCH_SCENARIOS,
-  type BenchScenario,
-} from '../../scripts/bench-scenarios';
+import { BENCH_SCENARIOS, type BenchScenario } from './bench-scenarios';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { compile } from '../../src/compiler';
-import { createMapping } from '../../src/runtime';
+import { compile, createMapping } from 'typeflowjs';
 import { join } from 'node:path';
 import { json as jqJson } from 'jq-wasm';
 import { version as jqWasmVersion } from 'jq-wasm/package.json';
 import jsonata from 'jsonata';
 import { version as jsonataVersion } from 'jsonata/package.json';
-import { version as typeflowVersion } from '../../package.json';
+import pkg from './package.json' with { type: 'json' };
+
+// The published typeflowjs version range (e.g. "^0.0.2") this repo depends on.
+const typeflowVersion = pkg.dependencies.typeflowjs.replace(/^\D+/, '');
 
 const ENGINES = ['typeflow', 'jq', 'jsonata', 'native'] as const;
 type Engine = (typeof ENGINES)[number];
@@ -376,7 +375,7 @@ title: Benchmark — ${date}
 
 # Benchmark — ${date}
 
-_Measured on: ${meta.runtime}, ${meta.platform}. Scenarios from \`scripts/bench-scenarios.ts\` — the same ones the docs' [/benchmark page](/benchmark) uses. All four implementations are checked to produce identical output (JSON) before any number is measured. Each engine is compiled/parsed once; the numbers compare per-call execution._
+_Measured on: ${meta.runtime}, ${meta.platform}. Scenarios from \`bench-scenarios.ts\` — the same ones [the docs' interactive /benchmark page](https://typeflow.github.io/docs/benchmark) uses. All four implementations are checked to produce identical output (JSON) before any number is measured. Each engine is compiled/parsed once; the numbers compare per-call execution._
 
 ## Implementations compared
 
@@ -414,8 +413,8 @@ _Bars are normalized per size group (the group's max = full width): sizes differ
 ## Reproducing
 
 \`\`\`sh
-bun run bench          # writes apps/benchmarks/results/<date>/
-bun run bench:publish  # publishes the reports into the docs (docs/benchmarks/)
+bun run bench        # writes results/<date>/
+bun run docs:build   # regenerates the history site from results/
 \`\`\`
 `;
 

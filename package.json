@@ -2,14 +2,32 @@
   "name": "@typeflowjs/benchmarks",
   "version": "0.0.1",
   "private": true,
-  "description": "Typeflow runtime benchmarks vs jq and JSONata",
+  "description": "Typeflow runtime benchmarks vs jq and JSONata, with a page tracking results over time",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/typeflow/benchmarks"
+  },
   "type": "module",
   "scripts": {
     "bench": "bun run.ts",
-    "bench:publish": "bun publish.ts"
+    "docs:generate": "bun scripts/generate.ts",
+    "docs:dev": "bun run docs:generate && vitepress dev .",
+    "docs:build": "bun run docs:generate && vitepress build .",
+    "docs:preview": "vitepress preview ."
+  },
+  "dependencies": {
+    "typeflowjs": "^0.0.2"
   },
   "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/node": "^26.1.1",
     "jq-wasm": "^3.0.0-jq-1.8.2",
-    "jsonata": "^2.2.1"
+    "jsonata": "^2.2.1",
+    "typescript": "^5.5.0",
+    "vitepress": "^1.6.4"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
